@@ -1,0 +1,11 @@
+services:
+  weather_app:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      args:
+        - BUILDCMD=build
+    image: ${IMAGE_NAME}:${IMAGE_TAG}
+    container_name: weather_app
+    ports:
+      - 3000:3000
